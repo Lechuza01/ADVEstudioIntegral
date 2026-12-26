@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import Encabezado from '../components/Encabezado.astro';
+import MenuLateral from '../components/MenuLateral.astro';
+import Pie from '../components/Pie.astro';
+import Icono from '../components/Icono.astro';
+import { sitio, whatsappUrl } from '../data/sitio';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+}
+
+const { titulo, descripcion = sitio.descripcion } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} | ${sitio.nombre}` : `${sitio.nombre} | Estudio contable`;
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#0b2848" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap"
+    />
+  </head>
+  <body>
+    <a class="saltar" href="#principal">Saltar al contenido</a>
+    <Encabezado />
+    <MenuLateral />
+    <div class="contenido">
+      <main id="principal">
+        <slot />
+      </main>
+      <Pie />
+    </div>
+
+    <a class="whatsapp-flotante" href={whatsappUrl()} target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+      <Icono nombre="whatsapp" tamano={28} />
+    </a>
+
+    <style>
+      .whatsapp-flotante {
+        position: fixed;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        z-index: 45;
+        display: grid;
+        place-items: center;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: #25d366;
+        color: #fff;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        transition: transform 0.15s;
+      }
+
+      .whatsapp-flotante:hover {
+        transform: scale(1.06);
+      }
+    </style>
+  </body>
+</html>

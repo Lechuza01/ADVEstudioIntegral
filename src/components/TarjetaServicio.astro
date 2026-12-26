@@ -1,0 +1,82 @@
+---
+import Icono from './Icono.astro';
+import type { Servicio } from '../data/servicios';
+
+interface Props {
+  servicio: Servicio;
+}
+
+const { servicio } = Astro.props;
+---
+
+<a class="tarjeta" href={`/servicios/${servicio.slug}`}>
+  <span class="tarjeta-icono"><Icono nombre={servicio.icono} tamano={26} /></span>
+  <h3>{servicio.titulo}</h3>
+  <p>{servicio.resumen}</p>
+  <span class="tarjeta-mas">Ver más <Icono nombre="flecha" tamano={16} /></span>
+</a>
+
+<style>
+  .tarjeta {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.6rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: #fff;
+    color: var(--texto);
+    text-decoration: none;
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s,
+      border-color 0.2s;
+  }
+
+  .tarjeta:hover {
+    transform: translateY(-3px);
+    border-color: var(--dorado);
+    box-shadow: var(--sombra);
+  }
+
+  .tarjeta-icono {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 1.1rem;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+    color: var(--dorado-claro);
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.08rem;
+  }
+
+  p {
+    margin: 0 0 1.1rem;
+    color: var(--texto-suave);
+    font-size: 0.94rem;
+  }
+
+  .tarjeta-mas {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--fuente-titulos);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--dorado-oscuro);
+  }
+
+  .tarjeta:hover .tarjeta-mas :global(svg) {
+    transform: translateX(3px);
+  }
+
+  .tarjeta-mas :global(svg) {
+    transition: transform 0.2s;
+  }
+</style>
