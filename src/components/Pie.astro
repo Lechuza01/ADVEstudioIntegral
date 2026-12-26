@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import Icono from './Icono.astro';
+import { sitio } from '../data/sitio';
+import { servicios } from '../data/servicios';
+
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie">
+  <div class="pie-grilla">
+    <div class="pie-marca">
+      <span class="pie-logo">
+        <Image src={logo} alt={sitio.nombre} width={140} />
+      </span>
+      <p>{sitio.descripcion}</p>
+    </div>
+
+    <div>
+      <h2>Servicios</h2>
+      <ul class="pie-servicios">
+        {
+          servicios.map((s) => (
+            <li>
+              <a href={`/servicios/${s.slug}`}>{s.tituloMenu ?? s.titulo}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h2>Contacto</h2>
+      <ul class="pie-contacto">
+        <li><Icono nombre="telefono" tamano={18} /><a href={`tel:${sitio.telefono.replace(/[^\d+]/g, '')}`}>{sitio.telefono}</a></li>
+        <li><Icono nombre="email" tamano={18} /><a href={`mailto:${sitio.email}`}>{sitio.email}</a></li>
+        <li><Icono nombre="ubicacion" tamano={18} /><span>{sitio.direccion}</span></li>
+        <li><Icono nombre="reloj" tamano={18} /><span>{sitio.horario}</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="pie-legal">© {anio} {sitio.nombre}. Todos los derechos reservados.</p>
+</footer>
+
+<style>
+  .pie {
+    margin-top: 4rem;
+    padding: 3rem clamp(1.25rem, 4vw, 3.5rem) 1.5rem;
+    background: var(--crema);
+    border-top: 1px solid var(--borde);
+  }
+
+  .pie-grilla {
+    display: grid;
+    grid-template-columns: 1.2fr 1.4fr 1fr;
+    gap: 2.5rem;
+    max-width: var(--ancho-contenido);
+    margin: 0 auto;
+  }
+
+  .pie-logo {
+    display: inline-block;
+  }
+
+  .pie-logo img {
+    height: auto;
+  }
+
+  .pie-marca p {
+    margin: 1rem 0 0;
+    color: var(--texto-suave);
+    font-size: 0.92rem;
+  }
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--azul);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pie-servicios {
+    columns: 2;
+    column-gap: 1.5rem;
+  }
+
+  .pie-servicios li {
+    break-inside: avoid;
+    margin-bottom: 0.5rem;
+  }
+
+  .pie a {
+    color: var(--texto);
+    text-decoration: none;
+    font-size: 0.92rem;
+  }
+
+  .pie a:hover {
+    color: var(--azul-claro);
+    text-decoration: underline;
+  }
+
+  .pie-contacto li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.92rem;
+    word-break: break-word;
+  }
+
+  .pie-contacto :global(svg) {
+    flex-shrink: 0;
+    color: var(--dorado-oscuro);
+  }
+
+  .pie-legal {
+    max-width: var(--ancho-contenido);
+    margin: 2.5rem auto 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--borde);
+    font-size: 0.82rem;
+    color: var(--texto-suave);
+    text-align: center;
+  }
+
+  @media (max-width: 1100px) {
+    .pie-grilla {
+      grid-template-columns: 1fr 1fr;
+    }
+    .pie-marca {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pie-grilla {
+      grid-template-columns: 1fr;
+    }
+    .pie-servicios {
+      columns: 1;
+    }
+  }
+</style>

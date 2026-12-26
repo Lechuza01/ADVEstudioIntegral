@@ -1,0 +1,191 @@
+---
+import { Image, getImage } from 'astro:assets';
+import heroImg from '../assets/hero-contabilidad.jpg';
+import logoMarca from '../assets/logo-marca.png';
+import Icono from './Icono.astro';
+import { sitio, whatsappUrl } from '../data/sitio';
+
+const fondo = await getImage({ src: heroImg, width: 1600, format: 'webp' });
+---
+
+<header class="encabezado" style={`--fondo-encabezado: url(${fondo.src})`}>
+  <button
+    class="boton-menu"
+    type="button"
+    aria-label="Abrir menú"
+    aria-controls="menu-lateral"
+    aria-expanded="false"
+    data-abrir-menu
+  >
+    <Icono nombre="menu" tamano={26} />
+  </button>
+
+  <a href="/" class="marca" aria-label={`${sitio.nombre} - Inicio`}>
+    <span class="marca-logo">
+      <Image src={logoMarca} alt="" width={96} height={86} loading="eager" />
+    </span>
+    <span class="marca-texto">
+      <strong>ADV</strong>
+      <span>Estudio Integral</span>
+    </span>
+  </a>
+
+  <p class="encabezado-lema">{sitio.lema}</p>
+
+  <div class="encabezado-acciones">
+    <a class="encabezado-tel" href={`tel:${sitio.telefono.replace(/[^\d+]/g, '')}`}>
+      <Icono nombre="telefono" tamano={18} />
+      <span>{sitio.telefono}</span>
+    </a>
+    <a class="boton boton-dorado" href={whatsappUrl()} target="_blank" rel="noopener">
+      <Icono nombre="whatsapp" tamano={18} />
+      <span>Consultanos</span>
+    </a>
+  </div>
+</header>
+
+<style>
+  .encabezado {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: var(--alto-encabezado);
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0 1.5rem;
+    color: #fff;
+    background:
+      linear-gradient(90deg, rgba(6, 26, 49, 0.96) 0%, rgba(11, 40, 72, 0.8) 40%, rgba(11, 40, 72, 0.25) 100%),
+      var(--fondo-encabezado) center 28% / cover no-repeat,
+      var(--azul);
+    border-bottom: 3px solid var(--dorado);
+    box-shadow: 0 6px 24px rgba(6, 26, 49, 0.25);
+  }
+
+  .boton-menu {
+    display: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: inherit;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .marca-logo {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    padding: 6px;
+    border-radius: 14px;
+    background: var(--crema);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(191, 162, 116, 0.6);
+  }
+
+  .marca-logo img {
+    width: 100%;
+    height: auto;
+  }
+
+  .marca-texto {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+    font-family: var(--fuente-titulos);
+  }
+
+  .marca-texto strong {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  .marca-texto span {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--dorado-claro);
+  }
+
+  .encabezado-lema {
+    margin: 0 0 0 1.25rem;
+    padding-left: 1.25rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .encabezado-acciones {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .encabezado-tel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .encabezado-tel:hover {
+    color: var(--dorado-claro);
+  }
+
+  @media (max-width: 1180px) {
+    .encabezado-lema {
+      display: none;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .boton-menu {
+      display: grid;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .encabezado {
+      gap: 0.75rem;
+      padding: 0 1rem;
+    }
+    .marca-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 11px;
+    }
+    .marca-texto strong {
+      font-size: 1.35rem;
+    }
+    .marca-texto span {
+      font-size: 0.62rem;
+    }
+    .encabezado-tel span,
+    .encabezado-acciones .boton span {
+      display: none;
+    }
+    .encabezado-tel {
+      display: none;
+    }
+    .encabezado-acciones .boton {
+      padding: 0.6rem;
+    }
+  }
+</style>
